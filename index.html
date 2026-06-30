@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classificação de Cadeias Carbônicas — ENEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #f0f4ff 100%);
+      color: #1e293b;
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* --- Start Screen --- */
+    #startScreen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+      text-align: center;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    #startScreen .icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    #startScreen h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #1e40af, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    #startScreen .subtitle {
+      color: #64748b;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    #startScreen .info-grid {
+      display: flex;
+      gap: 2rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    #startScreen .info-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    #startScreen .info-item .num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    #startScreen .info-item .label {
+      font-size: 0.8rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .btn-start {
+      padding: 1rem 3rem;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37,99,235,0.45);
+    }
+
+    .btn-start:active { transform: translateY(0); }
+
+    /* --- Quiz Screen --- */
+    #quizScreen { display: none; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .top-bar .progress-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .top-bar .score-mini {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .top-bar .score-mini span {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .top-bar .score-mini .ok { color: #16a34a; }
+    .top-bar .score-mini .no { color: #dc2626; }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .progress-bar .fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2rem 2rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #eef2f6;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    .question-card .q-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge.facil { background: #dcfce7; color: #166534; }
+    .badge.medio { background: #fef9c3; color: #854d0e; }
+    .badge.dificil { background: #fee2e2; color: #991b1b; }
+
+    .q-header .q-num {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .q-text {
+      margin-bottom: 1.25rem;
+      font-size: 0.975rem;
+    }
+
+    .q-text p { margin-bottom: 0.5rem; }
+
+    .options { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1.125rem;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.925rem;
+      background: #fafcff;
+    }
+
+    .option:hover:not(.disabled) {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      transform: translateX(3px);
+    }
+
+    .option input[type="radio"] {
+      margin-top: 0.25rem;
+      accent-color: #2563eb;
+      flex-shrink: 0;
+    }
+
+    .option.disabled { pointer-events: none; opacity: 0.85; }
+    .option.disabled:hover { transform: none; }
+
+    .option.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .option.correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+      animation: pulseGreen 0.5s ease;
+    }
+
+    .option.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+      animation: shake 0.4s ease;
+    }
+
+    .option .letter {
+      font-weight: 700;
+      color: #64748b;
+      flex-shrink: 0;
+      width: 1.2rem;
+    }
+
+    .option.correct .letter { color: #16a34a; }
+    .option.wrong .letter { color: #dc2626; }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem 1.125rem;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .feedback-box.show { display: block; }
+
+    .feedback-box.ok {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .feedback-box.fail {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .q-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-hint, .btn-next, .btn-restart {
+      padding: 0.6rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-hint {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde68a;
+    }
+
+    .btn-hint:hover:not(:disabled) { background: #fef08a; }
+    .btn-hint:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-next {
+      background: #2563eb;
+      color: #fff;
+      margin-left: auto;
+    }
+
+    .btn-next:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+    .btn-restart {
+      background: #e2e8f0;
+      color: #475569;
+      margin-left: auto;
+    }
+
+    .btn-restart:hover { background: #cbd5e1; }
+
+    .hint-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #92400e;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .hint-box.show { display: block; }
+    .hint-box .hint-label { font-weight: 700; }
+
+    /* --- Results Screen --- */
+    #resultScreen { display: none; }
+
+    .result-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #eef2f6;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .result-card .emoji-big { font-size: 4rem; margin-bottom: 0.5rem; }
+
+    .result-card h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-card .msg {
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .result-stats .stat { display: flex; flex-direction: column; align-items: center; }
+    .result-stats .stat .num { font-size: 2rem; font-weight: 800; }
+    .result-stats .stat .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; color: #64748b; }
+    .result-stats .stat .num.green { color: #16a34a; }
+    .result-stats .stat .num.red { color: #dc2626; }
+
+    .result-breakdown {
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .result-breakdown .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      font-size: 0.875rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .result-breakdown .row:last-child { border: none; }
+
+    .result-breakdown .row .green { color: #16a34a; font-weight: 600; }
+    .result-breakdown .row .red { color: #dc2626; font-weight: 600; }
+
+    .result-review {
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .result-review h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .result-review .r-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid #eef2f6;
+    }
+
+    .result-review .r-item .r-q { font-weight: 600; margin-bottom: 0.25rem; font-size: 0.9rem; }
+    .result-review .r-item .r-a { font-size: 0.85rem; color: #64748b; }
+    .result-review .r-item .r-a .ok { color: #16a34a; font-weight: 600; }
+    .result-review .r-item .r-a .fail { color: #dc2626; font-weight: 600; }
+    .result-review .r-item .r-exp { font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
+
+    .btn-retry {
+      padding: 0.75rem 2.5rem;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-retry:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(37,99,235,0.35); }
+
+    /* --- Confetti Canvas --- */
+    #confettiCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* --- Animations --- */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 1000;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.75rem; }
+      .question-card { padding: 1.25rem 1.25rem 1rem; }
+      #startScreen h1 { font-size: 1.5rem; }
+      .result-stats { gap: 1.5rem; }
+      .result-card { padding: 1.5rem 1.25rem; }
+      .q-actions { flex-direction: column; }
+      .btn-next, .btn-restart { margin-left: 0; }
+    }
+
+    .chem-mono {
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      line-height: 1.5;
+      background: #f8fafc;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ===== START SCREEN ===== -->
+    <div id="startScreen">
+      <div class="icon">🧪</div>
+      <h1>Cadeias Carbônicas</h1>
+      <p class="subtitle">Domine a classificação de cadeias carbônicas para o ENEM</p>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="num">10</span>
+          <span class="label">Questões</span>
+        </div>
+        <div class="info-item">
+          <span class="num">4</span>
+          <span class="label">Fáceis</span>
+        </div>
+        <div class="info-item">
+          <span class="num">4</span>
+          <span class="label">Médias</span>
+        </div>
+        <div class="info-item">
+          <span class="num">2</span>
+          <span class="label">Difíceis</span>
+        </div>
+      </div>
+      <button class="btn-start" id="btnStart">Começar Desafio</button>
+    </div>
+
+    <!-- ===== QUIZ SCREEN ===== -->
+    <div id="quizScreen">
+      <div class="top-bar">
+        <span class="progress-text" id="progressText">Questão 1 de 10</span>
+        <div class="score-mini">
+          <span class="ok" id="miniOk">✅ 0</span>
+          <span class="no" id="miniNo">❌ 0</span>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="fill" id="progressFill"></div>
+      </div>
+      <div class="question-card" id="questionCard"></div>
+    </div>
+
+    <!-- ===== RESULT SCREEN ===== -->
+    <div id="resultScreen">
+      <div class="result-card" id="resultCard"></div>
+    </div>
+
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    // ============================================================
+    // DATA
+    // ============================================================
+    const allQuestions = [
+      {
+        level: 'facil', levelLabel: 'Fácil',
+        question: 'Considere o composto butano, de fórmula $CH_3CH_2CH_2CH_3$. Sua cadeia carbônica é classificada como:',
+        options: [
+          { letter: 'a', text: 'Aberta, normal, saturada e homogênea' },
+          { letter: 'b', text: 'Fechada, normal, insaturada e heterogênea' },
+          { letter: 'c', text: 'Aberta, ramificada, saturada e homogênea' },
+          { letter: 'd', text: 'Fechada, ramificada, insaturada e heterogênea' }
+        ],
+        correct: 'a',
+        explanation: 'O butano ($C_4H_{10}$) é uma cadeia <strong>aberta</strong> (tem extremidades livres), <strong>normal</strong> (apenas 2 extremidades, sem ramificações), <strong>saturada</strong> (só ligações simples C-C) e <strong>homogênea</strong> (só átomos de C na cadeia principal).',
+        hint: 'Conte as extremidades da cadeia. Quantas pontas livres existem? As ligações entre carbonos são simples, duplas ou triplas?'
+      },
+      {
+        level: 'facil', levelLabel: 'Fácil',
+        question: 'A molécula do eteno ($CH_2=CH_2$) apresenta uma ligação dupla entre os carbonos. Sua cadeia é classificada como:',
+        options: [
+          { letter: 'a', text: 'Saturada' },
+          { letter: 'b', text: 'Insaturada' },
+          { letter: 'c', text: 'Aromática' },
+          { letter: 'd', text: 'Heterogênea' }
+        ],
+        correct: 'b',
+        explanation: 'O eteno apresenta uma ligação dupla $C=C$. Toda cadeia com pelo menos uma ligação dupla ou tripla entre carbonos é classificada como <strong>insaturada</strong>.',
+        hint: 'Observe a ligação entre os dois carbonos. Ela é representada por dois tracinhos — isso indica o quê?'
+      },
+      {
+        level: 'facil', levelLabel: 'Fácil',
+        question: 'O benzeno tem fórmula molecular $C_6H_6$ e apresenta estrutura com 6 átomos de carbono em um anel com ligações duplas alternadas. Sua cadeia é:',
+        options: [
+          { letter: 'a', text: 'Aberta acíclica insaturada' },
+          { letter: 'b', text: 'Fechada alicíclica saturada' },
+          { letter: 'c', text: 'Fechada aromática' },
+          { letter: 'd', text: 'Mista homogênea' }
+        ],
+        correct: 'c',
+        explanation: 'O benzeno possui um anel de 6 carbonos com ligações duplas alternadas — é o exemplo clássico de cadeia <strong>fechada aromática</strong> (anel benzênico).',
+        hint: 'A cadeia forma um ciclo? As ligações duplas são alternadas? Isso caracteriza qual tipo de cadeia fechada?'
+      },
+      {
+        level: 'facil', levelLabel: 'Fácil',
+        question: 'Observe a cadeia abaixo:<br><span class="chem-mono">CH<sub>3</sub> &mdash; CH &mdash; CH<sub>2</sub> &mdash; CH<sub>3</sub><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CH<sub>3</sub></span><br><br>Essa cadeia é classificada como:',
+        options: [
+          { letter: 'a', text: 'Aberta, normal, saturada e homogênea' },
+          { letter: 'b', text: 'Aberta, ramificada, saturada e homogênea' },
+          { letter: 'c', text: 'Fechada, ramificada, insaturada e heterogênea' },
+          { letter: 'd', text: 'Aberta, normal, insaturada e heterogênea' }
+        ],
+        correct: 'b',
+        explanation: 'A estrutura é o metil-butano (isopentano). Cadeia <strong>aberta</strong>, <strong>ramificada</strong> (há um carbono terciário, gerando 3 extremidades), <strong>saturada</strong> (só ligações simples) e <strong>homogênea</strong> (sem heteroátomos).',
+        hint: 'Quantas extremidades livres você conta? Mais de duas significa que há ramificações.'
+      },
+      {
+        level: 'medio', levelLabel: 'Média',
+        question: 'Considere a molécula representada por:<br><span class="chem-mono">CH<sub>3</sub> &mdash; O &mdash; CH<sub>2</sub> &mdash; CH<sub>3</sub></span><br><br>A cadeia carbônica desse composto é:',
+        options: [
+          { letter: 'a', text: 'Aberta, normal, saturada e homogênea' },
+          { letter: 'b', text: 'Fechada, normal, insaturada e heterogênea' },
+          { letter: 'c', text: 'Aberta, normal, saturada e heterogênea' },
+          { letter: 'd', text: 'Aberta, ramificada, saturada e homogênea' }
+        ],
+        correct: 'c',
+        explanation: 'A cadeia $CH_3OCH_2CH_3$ tem um átomo de <strong>oxigênio entre carbonos</strong> (heteroátomo). É aberta, normal, saturada e <strong>heterogênea</strong>.',
+        hint: 'Há algum átomo diferente de carbono entre os carbonos da cadeia? Preste atenção no &mdash;O&mdash;.'
+      },
+      {
+        level: 'medio', levelLabel: 'Média',
+        question: 'A caprolactama, matéria-prima na produção do náilon, tem a seguinte fórmula estrutural:<br><span class="chem-mono">CH<sub>2</sub> &mdash; CH<sub>2</sub> &mdash; CH<sub>2</sub><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>&nbsp;&nbsp;CH<sub>2</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; C=O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>&nbsp;&nbsp;CH<sub>2</sub> &mdash; CH<sub>2</sub> &mdash; N &mdash; H</span><br><br>Essa cadeia pode ser classificada como:',
+        options: [
+          { letter: 'a', text: 'Fechada, saturada, homogênea, mononuclear' },
+          { letter: 'b', text: 'Aberta, insaturada, heterogênea, ramificada' },
+          { letter: 'c', text: 'Mista, saturada, homogênea, aromática' },
+          { letter: 'd', text: 'Fechada, insaturada, heterogênea, mononuclear' }
+        ],
+        correct: 'd',
+        explanation: 'A caprolactama tem <strong>anel fechado</strong> com uma ligação $C=O$ (insaturada) e um átomo de <strong>nitrogênio</strong> no anel (heteroátomo). É portanto fechada, insaturada, heterogênea e mononuclear (um único anel).',
+        hint: 'A cadeia forma um ciclo? Existe uma ligação dupla C=O? Há algum heteroátomo (N) no anel?'
+      },
+      {
+        level: 'medio', levelLabel: 'Média',
+        question: 'O linalol, óleo essencial encontrado no pau-rosa e na alfazema, tem a fórmula estrutural:<br><span class="chem-mono">CH<sub>3</sub> &mdash; C(CH<sub>3</sub>) = CH &mdash; CH<sub>2</sub> &mdash; CH<sub>2</sub> &mdash; C(CH<sub>3</sub>) = CH &mdash; CH<sub>2</sub>OH</span><br><br>Sua cadeia carbônica deve ser classificada como:',
+        options: [
+          { letter: 'a', text: 'Acíclica, ramificada, saturada e heterogênea' },
+          { letter: 'b', text: 'Acíclica, normal, insaturada e homogênea' },
+          { letter: 'c', text: 'Alicíclica, ramificada, insaturada e homogênea' },
+          { letter: 'd', text: 'Acíclica, ramificada, insaturada e homogênea' }
+        ],
+        correct: 'd',
+        explanation: 'O linalol tem cadeia <strong>aberta (acíclica)</strong>, com ramificações ($CH_3$ laterais), apresenta ligações duplas (<strong>insaturada</strong>) e não possui heteroátomo entre carbonos da cadeia principal (<strong>homogênea</strong>).',
+        hint: 'A cadeia forma um ciclo? Tem ramificações? Quantas ligações duplas você vê?'
+      },
+      {
+        level: 'medio', levelLabel: 'Média',
+        question: 'O mentol, usado em balas e medicamentos, possui um anel cicloexano com um grupo $-$OH e três ramificações $-$CH$_3$. Sobre sua cadeia, é correto afirmar que:',
+        options: [
+          { letter: 'a', text: 'É aberta, ramificada, saturada e homogênea' },
+          { letter: 'b', text: 'É fechada alicíclica, ramificada, saturada e homogênea' },
+          { letter: 'c', text: 'É fechada aromática, normal, insaturada e heterogênea' },
+          { letter: 'd', text: 'É mista, ramificada, insaturada e homogênea' }
+        ],
+        correct: 'b',
+        explanation: 'O mentol possui um <strong>anel cicloexano</strong> (fechado alicíclico, não aromático), com ramificações $CH_3$, apenas ligações simples (saturada) e sem heteroátomo na cadeia (homogênea).',
+        hint: 'O anel é de 6 carbonos com ligações simples — é aromático (benzeno) ou alicíclico? Quantas ramificações existem?'
+      },
+      {
+        level: 'dificil', levelLabel: 'Difícil',
+        question: '(ENEM 2013 — Adaptada) As moléculas de <em>nanoputians</em> lembram figuras humanas. Um exemplo é o <em>NanoKid</em>. Na estrutura abaixo, as setas indicam diferentes partes do corpo:<br><br><span class="chem-mono">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; C<sub>6</sub>H<sub>5</sub> — (cabeça)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#124;<br>&nbsp;O — (braço esq.)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; C — (tórax)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#124;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; C — C — C (abdômen e pernas)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#124;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; C — C — C</span><br><br>Em que parte do corpo do <em>NanoKid</em> existe um <strong>carbono quaternário</strong>?',
+        options: [
+          { letter: 'a', text: 'Mãos' },
+          { letter: 'b', text: 'Cabeça' },
+          { letter: 'c', text: 'Tórax' },
+          { letter: 'd', text: 'Abdômen' },
+          { letter: 'e', text: 'Pés' }
+        ],
+        correct: 'c',
+        explanation: '<strong>Carbono quaternário</strong> liga-se a <em>outros 4 átomos de carbono</em>. No NanoKid, o tórax é o único carbono que faz 4 ligações com outros carbonos (cabeça, braço e os dois grupos do abdômen/pernas).',
+        hint: 'Carbono quaternário é aquele que se liga a 4 outros carbonos. Qual parte do corpo está ligada a 4 cadeias diferentes?'
+      },
+      {
+        level: 'dificil', levelLabel: 'Difícil',
+        question: 'O ácido acetilsalicílico (AAS), princípio ativo da aspirina, tem a fórmula estrutural com um anel benzênico ligado a uma carboxila ($-COOH$) e a um grupo éster ($-OCOCH_3$).<br><br>Com base na análise da estrutura, é correto afirmar que o AAS possui cadeia carbônica:',
+        options: [
+          { letter: 'a', text: 'Insaturada, homogênea, mista e aromática' },
+          { letter: 'b', text: 'Insaturada, heterogênea, mista e aromática' },
+          { letter: 'c', text: 'Saturada, heterogênea, mista e ramificada' },
+          { letter: 'd', text: 'Insaturada, heterogênea, alifática e alicíclica' }
+        ],
+        correct: 'b',
+        explanation: 'O AAS possui: <strong>insaturações</strong> (anel benzênico com duplas alternadas), <strong>heteroátomo</strong> (oxigênio do éster entre carbonos), parte <strong>mista</strong> (anel aromático + cadeia lateral) e <strong>aromática</strong> (anel benzênico).',
+        hint: 'O anel benzênico é aromático. Há um oxigênio entre carbonos no grupo éster? A cadeia tem parte aberta e parte fechada?'
+      }
+    ];
+
+    // ============================================================
+    // STATE
+    // ============================================================
+    let questions = [];
+    let currentIndex = 0;
+    let answeredState = {};   // { idx: 'a' }
+    let correctCount = 0;
+    let wrongCount = 0;
+    let hintUsed = {};
+
+    // ============================================================
+    // DOM REFS
+    // ============================================================
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const questionCard = document.getElementById('questionCard');
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+    const miniOk = document.getElementById('miniOk');
+    const miniNo = document.getElementById('miniNo');
+    const btnStart = document.getElementById('btnStart');
+
+    // ============================================================
+    // UTILS
+    // ============================================================
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function renderMath() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ]
+        });
+      }
+    }
+
+    // ============================================================
+    // CONFETTI (canvas)
+    // ============================================================
+    function fireConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ['#2563eb','#7c3aed','#22c55e','#f59e0b','#ef4444','#ec4899','#06b6d4'];
+
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 2 + 1,
+          rot: Math.random() * 360,
+          rSpeed: Math.random() * 6 - 3,
+          drift: Math.random() * 2 - 1
+        });
+      }
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          p.y += p.speed;
+          p.x += p.drift + Math.sin(frame * 0.02 + p.x * 0.01) * 0.5;
+          p.rot += p.rSpeed;
+          if (p.y > canvas.height + 20) continue;
+          alive = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          ctx.restore();
+        }
+        frame++;
+        if (alive) requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // ============================================================
+    // RENDER QUESTION
+    // ============================================================
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const total = questions.length;
+      const answered = answeredState[currentIndex] !== undefined;
+
+      progressText.textContent = `Questão ${currentIndex + 1} de ${total}`;
+      progressFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      let optionsHTML = '';
+      for (const opt of q.options) {
+        const checked = answeredState[currentIndex] === opt.letter ? 'checked' : '';
+        optionsHTML += `
+          <label class="option ${answered ? 'disabled' : ''}" data-value="${opt.letter}">
+            <input type="radio" name="q-${currentIndex}" value="${opt.letter}" ${checked} ${answered ? 'disabled' : ''}>
+            <span class="letter">${opt.letter})</span>
+            ${opt.text}
+          </label>
+        `;
+      }
+
+      let feedbackHTML = '';
+      if (answered) {
+        const isCorrect = answeredState[currentIndex] === q.correct;
+        feedbackHTML = `
+          <div class="feedback-box show ${isCorrect ? 'ok' : 'fail'}">
+            ${isCorrect ? '<strong>✅ Correto!</strong>' : '<strong>❌ Incorreto.</strong>'}
+            ${q.explanation}
+          </div>
+        `;
+      }
+
+      const hintShown = hintUsed[currentIndex];
+
+      let nextBtn = '';
+      if (answered) {
+        if (currentIndex < total - 1) {
+          nextBtn = '<button class="btn-next" id="btnNext">Próxima →</button>';
+        } else {
+          nextBtn = '<button class="btn-next" id="btnNext">Ver Resultado 🎯</button>';
+        }
+      } else {
+        nextBtn = '<button class="btn-next" id="btnNext" disabled style="opacity:0.4;">Próxima →</button>';
+      }
+
+      questionCard.innerHTML = `
+        <div class="q-header">
+          <span class="badge ${q.level}">${q.levelLabel}</span>
+          <span class="q-num">Questão ${currentIndex + 1} de ${total}</span>
+        </div>
+        <div class="q-text">
+          <p>${q.question}</p>
+        </div>
+        <div class="options">
+          ${optionsHTML}
+        </div>
+        ${feedbackHTML}
+        <div class="hint-box ${hintShown ? 'show' : ''}" id="hintBox">
+          <span class="hint-label">💡 Dica:</span> ${q.hint}
+        </div>
+        <div class="q-actions">
+          <button class="btn-hint" id="btnHint" ${answered ? 'disabled' : ''}>💡 Dica</button>
+          ${nextBtn}
+        </div>
+      `;
+
+      // Apply correct/wrong classes for answered
+      if (answered) {
+        const labels = questionCard.querySelectorAll('.option');
+        labels.forEach(label => {
+          const val = label.dataset.value;
+          if (val === q.correct) label.classList.add('correct');
+          if (val === answeredState[currentIndex] && val !== q.correct) label.classList.add('wrong');
+          if (val === answeredState[currentIndex] && val === q.correct) label.classList.add('selected');
+        });
+      }
+
+      // Bind events
+      if (!answered) {
+        questionCard.querySelectorAll('.option').forEach(label => {
+          label.addEventListener('click', function () {
+            const radio = this.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+            radio.dispatchEvent(new Event('change'));
+          });
+          const radio = label.querySelector('input[type="radio"]');
+          radio.addEventListener('change', function () {
+            if (answeredState[currentIndex] !== undefined) return;
+            const val = this.value;
+            answeredState[currentIndex] = val;
+            const qData = questions[currentIndex];
+            if (val === qData.correct) correctCount++; else wrongCount++;
+            updateMiniScore();
+            renderQuestion();
+          });
+        });
+      }
+
+      document.getElementById('btnHint').addEventListener('click', function () {
+        hintUsed[currentIndex] = true;
+        document.getElementById('hintBox').classList.add('show');
+        this.disabled = true;
+      });
+
+      const nextEl = document.getElementById('btnNext');
+      if (nextEl && !nextEl.disabled) {
+        nextEl.addEventListener('click', function () {
+          if (currentIndex < total - 1) {
+            currentIndex++;
+            renderQuestion();
+          } else {
+            showResults();
+          }
+        });
+      }
+
+      renderMath();
+    }
+
+    // ============================================================
+    // MINI SCORE
+    // ============================================================
+    function updateMiniScore() {
+      miniOk.textContent = '✅ ' + correctCount;
+      miniNo.textContent = '❌ ' + wrongCount;
+    }
+
+    // ============================================================
+    // START
+    // ============================================================
+    function startQuiz() {
+      questions = shuffle([...allQuestions]);
+      currentIndex = 0;
+      answeredState = {};
+      correctCount = 0;
+      wrongCount = 0;
+      hintUsed = {};
+
+      startScreen.style.display = 'none';
+      resultScreen.style.display = 'none';
+      quizScreen.style.display = 'block';
+      updateMiniScore();
+      renderQuestion();
+    }
+
+    btnStart.addEventListener('click', startQuiz);
+
+    // ============================================================
+    // RESULTS
+    // ============================================================
+    function showResults() {
+      quizScreen.style.display = 'none';
+      resultScreen.style.display = 'block';
+
+      const total = questions.length;
+      const pct = Math.round((correctCount / total) * 100);
+
+      let emoji, msg;
+      if (pct === 100) { emoji = '🏆'; msg = 'Perfeito! Você é um mestre em cadeias carbônicas!'; }
+      else if (pct >= 70) { emoji = '🌟'; msg = 'Muito bem! Você está afiado(a) para o ENEM!'; }
+      else if (pct >= 50) { emoji = '💪'; msg = 'Bom começo! Revisa os conceitos e tente novamente.'; }
+      else { emoji = '📚'; msg = 'Que tal revisar a teoria e tentar de novo? Você consegue!'; }
+
+      // breakdown by level
+      const byLevel = { facil: { c:0, t:0 }, medio: { c:0, t:0 }, dificil: { c:0, t:0 } };
+      for (let i = 0; i < total; i++) {
+        const lvl = questions[i].level;
+        byLevel[lvl].t++;
+        if (answeredState[i] === questions[i].correct) byLevel[lvl].c++;
+      }
+
+      let reviewHTML = '';
+      for (let i = 0; i < total; i++) {
+        const q = questions[i];
+        const ans = answeredState[i];
+        const isCorrect = ans === q.correct;
+        reviewHTML += `
+          <div class="r-item">
+            <div class="r-q">${i + 1}. ${q.levelLabel} — ${q.question.replace(/<br>/g, ' ').substring(0, 80)}...</div>
+            <div class="r-a">
+              Sua resposta: <span class="${isCorrect ? 'ok' : 'fail'}">${ans ? ans.toUpperCase() : '—'}</span>
+              &nbsp;|&nbsp; Correta: <strong>${q.correct.toUpperCase()}</strong>
+              &nbsp; ${isCorrect ? '✅' : '❌'}
+            </div>
+            <div class="r-exp">${q.explanation}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('resultCard').innerHTML = `
+        <div class="emoji-big">${emoji}</div>
+        <h2>${pct}% de acerto</h2>
+        <p class="msg">${msg}</p>
+        <div class="result-stats">
+          <div class="stat"><span class="num green">${correctCount}</span><span class="label">Corretas</span></div>
+          <div class="stat"><span class="num red">${wrongCount}</span><span class="label">Erradas</span></div>
+          <div class="stat"><span class="num">${total}</span><span class="label">Total</span></div>
+        </div>
+        <div class="result-breakdown">
+          <div class="row"><span>Fáceis</span><span><span class="green">${byLevel.facil.c}</span>/<span class="red">${byLevel.facil.t - byLevel.facil.c}</span> (${byLevel.facil.t})</span></div>
+          <div class="row"><span>Médias</span><span><span class="green">${byLevel.medio.c}</span>/<span class="red">${byLevel.medio.t - byLevel.medio.c}</span> (${byLevel.medio.t})</span></div>
+          <div class="row"><span>Difíceis</span><span><span class="green">${byLevel.dificil.c}</span>/<span class="red">${byLevel.dificil.t - byLevel.dificil.c}</span> (${byLevel.dificil.t})</span></div>
+        </div>
+        <div class="result-review">
+          <h3>📋 Revisão detalhada</h3>
+          ${reviewHTML}
+        </div>
+        <br>
+        <button class="btn-retry" id="btnRetry">🔄 Tentar Novamente</button>
+      `;
+
+      document.getElementById('btnRetry').addEventListener('click', startQuiz);
+      renderMath();
+
+      // fire confetti if >= 70%
+      if (pct >= 70) fireConfetti();
+    }
+
+    // ============================================================
+    // INIT: render math on load
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', renderMath);
+  </script>
+</body>
+</html>
